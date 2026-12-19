@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Engineer English Lab｜視覺互動式工程師英文學習</title>
+  <meta name="description" content="以視覺化流程、點字詳解、語氣差異、積木組句與工程簡圖熱點，直覺掌握通用機構、散熱與資料中心會議英文。">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230B0D11'/%3E%3Crect x='2.5' y='2.5' width='23' height='23' rx='6' fill='none' stroke='%235AC8FA' stroke-width='1.8'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%235AC8FA'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部導覽與進度控制列 -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <rect x="2.5" y="2.5" width="23" height="23" rx="7" stroke="#5AC8FA" stroke-width="1.6"/>
+              <path d="M8.5 14H19.5M14 8.5V19.5" stroke="#5AC8FA" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+              <circle cx="14" cy="14" r="3.5" fill="#5AC8FA"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Visual Engineer English Lab</h1>
+            <p class="brand-subtitle">視覺互動式工程師會議英文｜機構・散熱・資料中心通用表達</p>
+          </div>
+        </div>
+
+        <!-- 進度摘要與全域控制 -->
+        <div class="progress-toolbar" aria-label="學習進度與偏好控制">
+          <div class="progress-summary" id="progressSummary">
+            <div class="progress-stats">
+              <span class="stat-pill stat-mastered" id="statMastered">已熟 <strong>0</strong></span>
+              <span class="stat-pill stat-review" id="statReview">待加強 <strong>0</strong></span>
+              <span class="stat-percent" id="statPercent">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="整體已熟進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="global-controls">
+            <div class="speed-toggle" role="group" aria-label="語音播放速度">
+              <button type="button" class="speed-btn is-active" data-rate="1" id="speedNormalBtn" aria-pressed="true">1.0x</button>
+              <button type="button" class="speed-btn" data-rate="0.85" id="speedSlowBtn" aria-pressed="false">0.85x</button>
+            </div>
+            <button type="button" class="control-btn" id="reviewFilterBtn" aria-pressed="false">
+              <span class="dot-indicator" aria-hidden="true"></span>
+              <span>只看待加強</span>
+            </button>
+            <button type="button" class="control-btn control-btn-muted" id="resetProgressBtn">
+              重設進度
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大模組導覽 -->
+      <nav class="module-nav" aria-label="功能模組切換">
+        <div class="module-nav-inner" role="tablist">
+          <button type="button" role="tab" class="nav-tab is-active" id="tab-scenario" data-module="scenario" aria-selected="true" aria-controls="panel-scenario">
+            <span class="nav-index">01</span>
+            <span class="nav-label">情境流程地圖</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" id="tab-builder" data-module="builder" aria-selected="false" aria-controls="panel-builder">
+            <span class="nav-index">02</span>
+            <span class="nav-label">視覺積木組句器</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" id="tab-diagram" data-module="diagram" aria-selected="false" aria-controls="panel-diagram">
+            <span class="nav-index">03</span>
+            <span class="nav-label">工程簡圖熱點</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" id="tab-vocab" data-module="vocab" aria-selected="false" aria-controls="panel-vocab">
+            <span class="nav-index">04</span>
+            <span class="nav-label">高頻詞彙與語氣</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="main-content" id="mainContent">
+      <!-- 模組 1：情境流程地圖 -->
+      <section class="module-panel is-active" id="panel-scenario" role="tabpanel" aria-labelledby="tab-scenario">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">情境流程地圖 <span class="en-sub">Scenario Map</span></h2>
+            <p class="section-desc">點選開會情境與流程節點，直覺記住每一拍該講的英文句型；點擊句中藍色高亮關鍵字可即時查看語氣差異與發音。</p>
+          </div>
+        </div>
+        <div id="scenarioRoot"></div>
+      </section>
+
+      <!-- 模組 3：視覺積木組句器 -->
+      <section class="module-panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">視覺積木組句器 <span class="en-sub">Sentence Builder</span></h2>
+            <p class="section-desc">依「開場 → 觀點 → 原因 → 下一步」四段結構自由點選積木，上方即時拼出自然流暢的工程會議完整句。</p>
+          </div>
+        </div>
+        <div id="builderRoot"></div>
+      </section>
+
+      <!-- 模組 4：通用工程簡圖點選學英文 -->
+      <section class="module-panel" id="panel-diagram" role="tabpanel" aria-labelledby="tab-diagram" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">通用工程簡圖熱點 <span class="en-sub">Diagram Hotspot</span></h2>
+            <p class="section-desc">切換三張通用資料中心與機電結構示意圖，點選圖上熱點學習正確英文名稱、發音與開會描述句。</p>
+          </div>
+        </div>
+        <div id="diagramRoot"></div>
+      </section>
+
+      <!-- 模組 2 延伸總覽：高頻詞彙與語氣庫 -->
+      <section class="module-panel" id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">高頻詞彙與語氣差異 <span class="en-sub">Vocabulary &amp; Nuance</span></h2>
+            <p class="section-desc">收錄 26 組跨模組整合的工程會議高頻關鍵詞；在任何模組點擊高亮詞彙皆可即時開啟詳解視窗與發音。</p>
+          </div>
+        </div>
+        <div id="vocabRoot"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <span>Visual Engineer English Lab · 純靜態離線可用 · 語音由瀏覽器 Web Speech API 即時合成（點擊才發聲）</span>
+        <span>進度自動保存在此裝置的 localStorage</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 模組 2：跨模組點字詳解 Popover（桌機） / Bottom Sheet（手機） -->
+  <div class="popover-backdrop" id="popoverBackdrop" hidden></div>
+  <aside class="vocab-popover" id="vocabPopover" role="dialog" aria-modal="false" aria-labelledby="popoverWord" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="popover-header">
+      <div class="popover-title-group">
+        <div class="popover-word-row">
+          <h3 class="popover-word" id="popoverWord">concern</h3>
+          <span class="popover-pos" id="popoverPos">n.</span>
+          <button type="button" class="icon-speak-btn" id="popoverSpeakBtn" aria-label="朗讀此單字" title="點擊發音">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="popover-meta-row">
+          <span class="popover-phonetic" id="popoverPhonetic"></span>
+          <span class="popover-category" id="popoverCategory"></span>
+        </div>
+      </div>
+      <button type="button" class="popover-close-btn" id="popoverCloseBtn" aria-label="關閉詳解">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="popover-body">
+      <p class="popover-zh" id="popoverZh"></p>
+
+      <div class="popover-section">
+        <div class="popover-section-label">工程語氣差異 · <span id="popoverNuanceTitle"></span></div>
+        <ul class="nuance-list" id="popoverNuanceList"></ul>
+      </div>
+
+      <div class="popover-section">
+        <div class="popover-section-label">同情境可替換說法</div>
+        <div class="alt-chips" id="popoverAltList"></div>
+      </div>
+    </div>
+
+    <div class="popover-footer" id="popoverStatusActions"></div>
+  </aside>
+
+  <!-- 重設進度二次確認 Modal -->
+  <div class="modal-backdrop" id="resetModalBackdrop" hidden>
+    <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <h3 class="modal-title" id="resetModalTitle">確定要重設所有學習進度？</h3>
+      <p class="modal-desc">此操作會清除本機保存的所有「已熟」與「待加強」標記，且無法復原。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="resetCancelBtn">取消</button>
+        <button type="button" class="btn-danger" id="resetConfirmBtn">確認重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+  <script src="./data/vocab.js"></script>
+  <script src="./data/scenarios.js"></script>
+  <script src="./data/builder.js"></script>
+  <script src="./data/diagrams.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

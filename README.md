@@ -1,2 +1,10 @@
-# visual-engineer-english-lab
-Visual Engineer English Lab - Interactive dark-mode engineering meeting English learning tool
+# Visual Engineer English Lab
+
+視覺互動式工程師英文學習網頁（純前端靜態網頁、深色模式、免登入、離線可用）。
+
+## 功能模組
+1. **情境流程地圖（Scenario Map）**：4 個通用工程開會情境 × 4 步視覺流程圖 × 實用句型與使用時機。
+2. **點字跳詳解＋一鍵發音（Interactive Word Popover & Web Speech TTS）**：跨模組高亮關鍵詞詳解、26 組高頻工程語氣差異對比、可替換詞與 1.0x / 0.85x 手動語音朗讀。
+3. **視覺積木組句器（Sentence Builder）**：3 種會議模板 × 4 欄視覺積木（開場 → 觀點 → 原因 → 下一步），即時組句、發音與一鍵複製。
+4. **通用工程簡圖熱點（Diagram Hotspot）**：3 張通用深色向量 SVG 工程簡圖（伺服器機櫃、液冷／散熱模組、電源／機構機箱），點擊熱點學習部件名稱與會議描述句。
+5. **進度追蹤（localStorage）**：本機保存已熟／待加強標記，支援「只看待加強」篩選與二次確認重設進度。
